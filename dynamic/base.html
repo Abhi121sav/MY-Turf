@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}MY TURF{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#00e676;--black:#080c08;--card:#0f1a0f;
+  --border:rgba(0,230,118,0.15);--text:#e8f5e8;--muted:#6b8c6b;
+  --sidebar-w:240px;
+}
+body{background:var(--black);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;display:flex;flex-direction:column}
+
+/* TOP NAV */
+.topnav{height:60px;background:rgba(8,12,8,0.95);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:50;backdrop-filter:blur(10px)}
+.topnav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--green);letter-spacing:3px;text-decoration:none}
+.topnav-right{display:flex;align-items:center;gap:20px}
+.user-chip{display:flex;align-items:center;gap:8px;background:rgba(0,230,118,0.08);border:1px solid var(--border);padding:6px 14px;border-radius:100px;font-size:0.85rem;color:var(--green)}
+.user-chip .dot{width:7px;height:7px;background:var(--green);border-radius:50%}
+.topnav-link{color:var(--muted);text-decoration:none;font-size:0.88rem;font-weight:500;transition:color .2s}
+.topnav-link:hover{color:var(--green)}
+.logout-btn{background:rgba(255,60,60,0.1);border:1px solid rgba(255,60,60,0.2);color:#ff6b6b;padding:7px 16px;border-radius:100px;text-decoration:none;font-size:0.82rem;font-weight:600;transition:all .2s}
+.logout-btn:hover{background:rgba(255,60,60,0.2)}
+
+/* LAYOUT */
+.app-layout{display:flex;flex:1}
+.sidebar{width:var(--sidebar-w);background:var(--card);border-right:1px solid var(--border);padding:28px 0;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto}
+.sidebar-section{padding:0 16px;margin-bottom:32px}
+.sidebar-label{font-size:0.68rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;padding:0 12px;margin-bottom:8px}
+.sidebar-link{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:0.88rem;font-weight:500;transition:all .2s;margin-bottom:2px}
+.sidebar-link:hover{background:rgba(0,230,118,0.07);color:var(--text)}
+.sidebar-link.active{background:rgba(0,230,118,0.12);color:var(--green)}
+.sidebar-icon{font-size:1.1rem;width:20px;text-align:center}
+.main-content{flex:1;padding:36px 40px;min-width:0;overflow-x:hidden}
+
+/* MESSAGES */
+.msg-success{background:rgba(0,230,118,0.1);border:1px solid rgba(0,230,118,0.3);color:var(--green);padding:12px 16px;border-radius:10px;margin-bottom:20px;font-size:0.9rem}
+.msg-error{background:rgba(255,60,60,0.1);border:1px solid rgba(255,60,60,0.3);color:#ff8888;padding:12px 16px;border-radius:10px;margin-bottom:20px;font-size:0.9rem}
+
+/* PAGE HEADER */
+.page-header{margin-bottom:32px}
+.page-header-tag{font-size:0.72rem;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.page-header h1{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:#fff;letter-spacing:1px;line-height:1}
+.page-header p{color:var(--muted);margin-top:8px;font-size:0.95rem}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px}
+.card-title{font-weight:600;color:#fff;margin-bottom:16px;font-size:1rem}
+
+/* STAT CARDS */
+.stat-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:32px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 24px}
+.stat-card-num{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--green);line-height:1}
+.stat-card-lbl{color:var(--muted);font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+
+/* FORM STYLES */
+.form-group{margin-bottom:20px}
+.form-label{display:block;color:var(--muted);font-size:0.83rem;font-weight:500;margin-bottom:7px;letter-spacing:.5px}
+.form-input{width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;padding:12px 16px;color:var(--text);font-size:0.95rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s}
+.form-input:focus{border-color:var(--green)}
+.form-input option{background:#0f1a0f}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 28px;border-radius:100px;font-weight:600;font-size:0.9rem;text-decoration:none;border:none;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.btn-green{background:var(--green);color:var(--black)}
+.btn-green:hover{background:#fff;transform:translateY(-1px)}
+.btn-ghost{background:transparent;border:1.5px solid var(--border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--green);color:var(--green)}
+.btn-red{background:rgba(255,60,60,0.1);border:1px solid rgba(255,60,60,0.25);color:#ff6b6b}
+.btn-red:hover{background:rgba(255,60,60,0.2)}
+.btn-sm{padding:7px 16px;font-size:0.82rem}
+.btn-full{width:100%;padding:14px}
+
+/* TABLE */
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{text-align:left;padding:12px 16px;font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--border);font-weight:600}
+.data-table td{padding:14px 16px;font-size:0.88rem;border-bottom:1px solid rgba(0,230,118,0.05);color:var(--text)}
+.data-table tr:hover td{background:rgba(0,230,118,0.02)}
+.data-table tr:last-child td{border-bottom:none}
+.sport-badge{display:inline-block;padding:3px 10px;border-radius:100px;font-size:0.75rem;font-weight:600}
+.sport-cricket{background:rgba(255,193,7,0.1);color:#ffc107;border:1px solid rgba(255,193,7,0.2)}
+.sport-football{background:rgba(0,230,118,0.1);color:var(--green);border:1px solid var(--border)}
+.sport-hockey{background:rgba(33,150,243,0.1);color:#64b5f6;border:1px solid rgba(33,150,243,0.2)}
+
+@media(max-width:900px){
+  .sidebar{display:none}
+  .main-content{padding:24px 20px}
+}
+</style>
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<nav class="topnav">
+  <a href="/home" class="topnav-logo">MY TURF</a>
+  <div class="topnav-right">
+    {% if request.session.user_name %}
+    <div class="user-chip"><div class="dot"></div>{{ request.session.user_name }}</div>
+    {% endif %}
+    <a href="/home" class="topnav-link">Home</a>
+    <a href="/details" class="topnav-link">Bookings</a>
+    <a href="/logout" class="logout-btn">Log Out</a>
+  </div>
+</nav>
+
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Menu</div>
+      <a href="/home" class="sidebar-link {% block nav_home %}{% endblock %}"><span class="sidebar-icon">🏠</span> Dashboard</a>
+      <a href="/book" class="sidebar-link {% block nav_book %}{% endblock %}"><span class="sidebar-icon">📅</span> Book a Turf</a>
+      <a href="/details" class="sidebar-link {% block nav_details %}{% endblock %}"><span class="sidebar-icon">📋</span> My Bookings</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Sports</div>
+      <a href="/cricket" class="sidebar-link {% block nav_cricket %}{% endblock %}"><span class="sidebar-icon">🏏</span> Cricket</a>
+      <a href="/football" class="sidebar-link {% block nav_football %}{% endblock %}"><span class="sidebar-icon">⚽</span> Football</a>
+      <a href="/hockey" class="sidebar-link {% block nav_hockey %}{% endblock %}"><span class="sidebar-icon">🏑</span> Hockey</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Info</div>
+      <a href="/about" class="sidebar-link {% block nav_about %}{% endblock %}"><span class="sidebar-icon">ℹ️</span> About Us</a>
+      <a href="/message" class="sidebar-link {% block nav_msg %}{% endblock %}"><span class="sidebar-icon">✉️</span> Contact</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="{% if 'error' in message.tags %}msg-error{% else %}msg-success{% endif %}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

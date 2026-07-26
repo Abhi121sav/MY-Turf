@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — MY TURF</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--green:#00e676;--black:#080c08;--card:#0f1a0f;--border:rgba(0,230,118,0.15);--text:#e8f5e8;--muted:#6b8c6b}
+body{background:var(--black);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;display:flex}
+.left-panel{flex:1;background:var(--card);border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;padding:48px;position:relative;overflow:hidden}
+.left-panel::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 80% 20%,rgba(0,230,118,0.08),transparent)}
+.left-bg-text{font-family:'Bebas Neue',sans-serif;font-size:14vw;color:rgba(0,230,118,0.04);position:absolute;top:-20px;right:-10px;line-height:1;pointer-events:none;user-select:none}
+.left-logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--green);letter-spacing:4px}
+.left-tagline h2{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:#fff;line-height:.95;margin-bottom:16px;position:relative;z-index:1}
+.left-tagline h2 span{color:var(--green)}
+.left-tagline p{color:var(--muted);line-height:1.7;max-width:340px;position:relative;z-index:1}
+.perks{display:flex;flex-direction:column;gap:10px;margin-top:24px;position:relative;z-index:1}
+.perk{display:flex;align-items:center;gap:10px;font-size:0.88rem;color:var(--muted)}
+.perk::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0}
+
+.right-panel{width:500px;display:flex;flex-direction:column;justify-content:center;padding:48px 56px}
+.right-panel h1{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:#fff;letter-spacing:1px;margin-bottom:6px}
+.right-panel .sub{color:var(--muted);font-size:0.9rem;margin-bottom:32px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{margin-bottom:16px}
+.form-label{display:block;color:var(--muted);font-size:0.78rem;font-weight:500;margin-bottom:6px;letter-spacing:.5px;text-transform:uppercase}
+.form-input{width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;padding:12px 16px;color:var(--text);font-size:0.92rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s}
+.form-input:focus{border-color:var(--green)}
+.btn-submit{width:100%;padding:14px;background:var(--green);color:var(--black);border:none;border-radius:100px;font-weight:700;font-size:1rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;margin-top:8px}
+.btn-submit:hover{background:#fff}
+.login-link{text-align:center;color:var(--muted);font-size:0.88rem;margin-top:20px}
+.login-link a{color:var(--green);text-decoration:none;font-weight:600}
+.msg-error{background:rgba(255,60,60,0.1);border:1px solid rgba(255,60,60,0.3);color:#ff8888;padding:12px 16px;border-radius:10px;margin-bottom:20px;font-size:0.88rem}
+@media(max-width:900px){.left-panel{display:none}.right-panel{width:100%;padding:40px 28px}}
+</style>
+</head>
+<body>
+<div class="left-panel">
+  <div class="left-logo">MY TURF</div>
+  <div class="left-tagline">
+    <h2>JOIN THE<br><span>GAME.</span></h2>
+    <p>Create your free account and start booking premium turf in seconds.</p>
+    <div class="perks">
+      <div class="perk">Real-time slot availability</div>
+      <div class="perk">Instant booking confirmation</div>
+      <div class="perk">PDF receipt for every booking</div>
+      <div class="perk">Email notifications</div>
+    </div>
+  </div>
+  <div class="left-bg-text">JOIN</div>
+</div>
+<div class="right-panel">
+  <h1>CREATE ACCOUNT</h1>
+  <p class="sub">Free forever. No credit card required.</p>
+  {% if messages %}{% for m in messages %}<div class="msg-error">{{ m }}</div>{% endfor %}{% endif %}
+  <form action="/reg" method="POST">
+    {% csrf_token %}
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-input" name="fn" placeholder="John Doe" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone</label>
+        <input type="tel" class="form-input" name="mb" placeholder="9876543210" required>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input type="email" class="form-input" name="em" placeholder="you@example.com" required>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input type="password" class="form-input" name="ps" placeholder="Min. 6 characters" required minlength="6">
+    </div>
+    <button type="submit" class="btn-submit">Create Account →</button>
+  </form>
+  <div class="login-link">Already have an account? <a href="/log">Sign in</a></div>
+</div>
+</body>
+</html>

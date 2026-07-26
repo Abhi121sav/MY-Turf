@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — MY TURF{% endblock %}
+{% block nav_home %}active{% endblock %}
+
+{% block extra_head %}
+<style>
+.welcome-banner{background:linear-gradient(135deg,rgba(0,230,118,0.08),var(--card));border:1px solid var(--border);border-radius:16px;padding:32px 36px;margin-bottom:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.welcome-text h2{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:#fff;letter-spacing:1px}
+.welcome-text p{color:var(--muted);margin-top:6px;font-size:0.92rem}
+.sport-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-bottom:28px}
+.sport-card{border-radius:16px;overflow:hidden;position:relative;height:180px;cursor:pointer;text-decoration:none;display:block}
+.sport-card img{width:100%;height:100%;object-fit:cover;filter:brightness(.5);transition:filter .3s}
+.sport-card:hover img{filter:brightness(.65)}
+.sport-card-body{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px}
+.sport-card-body h3{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:#fff;letter-spacing:1px}
+.sport-card-body p{color:rgba(255,255,255,0.6);font-size:0.8rem;margin-top:4px}
+.sport-card-badge{position:absolute;top:14px;right:14px;background:var(--green);color:#000;font-size:0.7rem;font-weight:700;padding:4px 10px;border-radius:100px;letter-spacing:1px}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:700px){.bottom-grid{grid-template-columns:1fr}}
+.subscribe-form .form-grid{grid-template-columns:1fr 1fr}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Welcome Banner -->
+<div class="welcome-banner">
+  <div class="welcome-text">
+    <h2>Welcome back, {{ request.session.user_name|default:"Player" }} 👋</h2>
+    <p>Ready to hit the turf? Book your slot in seconds.</p>
+  </div>
+  <a href="/book" class="btn btn-green">Book a Slot →</a>
+</div>
+
+<!-- Stats -->
+<div class="stat-cards">
+  <div class="stat-card">
+    <div class="stat-card-num">17</div>
+    <div class="stat-card-lbl">Daily Slots</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card-num">3</div>
+    <div class="stat-card-lbl">Sports Available</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card-num">6AM</div>
+    <div class="stat-card-lbl">Opens At</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card-num">10PM</div>
+    <div class="stat-card-lbl">Closes At</div>
+  </div>
+</div>
+
+<!-- Sport Cards -->
+<div class="page-header" style="margin-bottom:16px">
+  <div class="page-header-tag">Choose Your Game</div>
+  <h1>PICK A SPORT</h1>
+</div>
+<div class="sport-cards">
+  <a href="/cricket" class="sport-card">
+    <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=600&q=80" alt="Cricket">
+    <div class="sport-card-badge">AVAILABLE</div>
+    <div class="sport-card-body">
+      <h3>🏏 CRICKET</h3>
+      <p>Full-size pitch · Floodlit · ₹500/hr</p>
+    </div>
+  </a>
+  <a href="/football" class="sport-card">
+    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600&q=80" alt="Football">
+    <div class="sport-card-badge">AVAILABLE</div>
+    <div class="sport-card-body">
+      <h3>⚽ FOOTBALL</h3>
+      <p>5-a-side & 7-a-side · Artificial grass · ₹500/hr</p>
+    </div>
+  </a>
+  <a href="/hockey" class="sport-card">
+    <img src="https://img.olympics.com/images/image/private/t_s_pog_staticContent_hero_md/f_auto/primary/g57usg6iaxez1cevqmjs" alt="Hockey">
+    <div class="sport-card-badge">AVAILABLE</div>
+    <div class="sport-card-body">
+      <h3>🏑 HOCKEY</h3>
+      <p>Synthetic surface · Full-size goals · ₹500/hr</p>
+    </div>
+  </a>
+</div>
+
+<!-- Bottom Grid -->
+<div class="bottom-grid">
+  <!-- Quick Book -->
+  <div class="card">
+    <div class="card-title">⚡ Quick Actions</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <a href="/book" class="btn btn-green">📅 Book a Turf Slot</a>
+      <a href="/details" class="btn btn-ghost">📋 View My Bookings</a>
+      <a href="/about" class="btn btn-ghost">ℹ️ About MY TURF</a>
+    </div>
+  </div>
+
+  <!-- Subscribe -->
+  <div class="card">
+    <div class="card-title">🔔 Get Turf Updates</div>
+    <form action="/send_update_email" method="POST">
+      {% csrf_token %}
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input type="text" class="form-input" name="name" placeholder="Full name" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" name="email" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Sports (hold Ctrl to multi-select)</label>
+        <select class="form-input" name="sports[]" multiple required style="height:80px">
+          <option value="Cricket">🏏 Cricket</option>
+          <option value="Football">⚽ Football</option>
+          <option value="Hockey">🏑 Hockey</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Frequency</label>
+        <select class="form-input" name="frequency" required>
+          <option value="Daily">Daily</option>
+          <option value="Weekly">Weekly</option>
+          <option value="Monthly">Monthly</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-green btn-full">Subscribe →</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

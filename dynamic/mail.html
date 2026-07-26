@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Contact — MY TURF{% endblock %}
+{% block nav_msg %}active{% endblock %}
+
+{% block extra_head %}
+<style>
+.contact-wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:24px;align-items:start}
+@media(max-width:700px){.contact-wrap{grid-template-columns:1fr}}
+.contact-info-item{display:flex;align-items:flex-start;gap:14px;padding:18px 0;border-bottom:1px solid var(--border)}
+.contact-info-item:last-child{border-bottom:none}
+.contact-icon{font-size:1.4rem;margin-top:2px}
+.contact-info-title{color:#fff;font-weight:600;font-size:0.9rem;margin-bottom:4px}
+.contact-info-val{color:var(--muted);font-size:0.85rem}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-tag">Get In Touch</div>
+  <h1>CONTACT US</h1>
+  <p>Have a question or need help with a booking? We're here for you.</p>
+</div>
+
+<div class="contact-wrap">
+  <!-- Contact Info -->
+  <div class="card">
+    <div class="card-title">📋 Contact Info</div>
+    <div class="contact-info-item">
+      <div class="contact-icon">📍</div>
+      <div>
+        <div class="contact-info-title">Location</div>
+        <div class="contact-info-val">Kannur, Kerala, India</div>
+      </div>
+    </div>
+    <div class="contact-info-item">
+      <div class="contact-icon">🕕</div>
+      <div>
+        <div class="contact-info-title">Operating Hours</div>
+        <div class="contact-info-val">6:00 AM – 10:00 PM · 7 days a week</div>
+      </div>
+    </div>
+    <div class="contact-info-item">
+      <div class="contact-icon">📧</div>
+      <div>
+        <div class="contact-info-title">Email Us</div>
+        <div class="contact-info-val">a4abhinav2u@gmail.com</div>
+      </div>
+    </div>
+    <div class="contact-info-item">
+      <div class="contact-icon">⚡</div>
+      <div>
+        <div class="contact-info-title">Response Time</div>
+        <div class="contact-info-val">We typically reply within 24 hours</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Form -->
+  <div class="card">
+    <div class="card-title">✉️ Send a Message</div>
+    <form action="/message" method="POST">
+      {% csrf_token %}
+      <div class="form-group">
+        <label class="form-label">Your Email</label>
+        <input type="email" class="form-input" name="to" placeholder="recipient@email.com" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Subject</label>
+        <input type="text" class="form-input" name="sb" placeholder="What's this about?" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-input" name="msg" rows="6" placeholder="Your message here..." required style="resize:vertical"></textarea>
+      </div>
+      <button type="submit" class="btn btn-green btn-full">Send Message →</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

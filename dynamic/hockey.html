@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Hockey — MY TURF{% endblock %}
+{% block nav_hockey %}active{% endblock %}
+
+{% block extra_head %}
+<style>
+.sport-hero{border-radius:16px;overflow:hidden;height:300px;position:relative;margin-bottom:24px}
+.sport-hero img{width:100%;height:100%;object-fit:cover;filter:brightness(.45)}
+.sport-hero-text{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:36px}
+.sport-hero-text h2{font-family:'Bebas Neue',sans-serif;font-size:4rem;color:#fff;letter-spacing:2px;line-height:1}
+.sport-hero-text p{color:rgba(255,255,255,0.65);margin-top:10px;max-width:460px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:24px}
+.info-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;text-align:center}
+.info-item .num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--green);line-height:1}
+.info-item .lbl{color:var(--muted);font-size:0.78rem;text-transform:uppercase;letter-spacing:1px;margin-top:6px}
+.pricing-table{width:100%;border-collapse:collapse;margin-top:8px}
+.pricing-table th{text-align:left;padding:10px 16px;font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--border)}
+.pricing-table td{padding:14px 16px;font-size:0.9rem;border-bottom:1px solid rgba(0,230,118,0.05);color:var(--text)}
+.pricing-table tr:last-child td{border-bottom:none}
+.price-val{color:var(--green);font-weight:700;font-size:1rem}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="sport-hero">
+  <img src="https://img.olympics.com/images/image/private/t_s_pog_staticContent_hero_md/f_auto/primary/g57usg6iaxez1cevqmjs" alt="Hockey">
+  <div class="sport-hero-text">
+    <h2>🏑 HOCKEY</h2>
+    <p>Synthetic surface with full-size goals and floodlit facilities for serious players.</p>
+  </div>
+</div>
+
+<div class="info-grid">
+  <div class="info-item"><div class="num">6AM</div><div class="lbl">Opens At</div></div>
+  <div class="info-item"><div class="num">10PM</div><div class="lbl">Closes At</div></div>
+  <div class="info-item"><div class="num">17</div><div class="lbl">Daily Slots</div></div>
+  <div class="info-item"><div class="num">💡</div><div class="lbl">Floodlit</div></div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+  <div class="card">
+    <div class="card-title">💰 Pricing</div>
+    <table class="pricing-table">
+      <thead><tr><th>Duration</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td>1 Hour</td><td class="price-val">₹500</td></tr>
+        <tr><td>2 Hours</td><td class="price-val">₹900</td></tr>
+        <tr><td>3 Hours</td><td class="price-val">₹1,200</td></tr>
+        <tr><td>Half Day (5 hrs)</td><td class="price-val">₹1,800</td></tr>
+        <tr><td>Full Day</td><td class="price-val">₹3,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">🏟️ Facilities</div>
+    <ul style="color:var(--muted);font-size:0.88rem;line-height:2.2;padding-left:4px;list-style:none">
+      <li>✅ Synthetic hockey surface</li>
+      <li>✅ Full-size regulation goals</li>
+      <li>✅ Floodlit for night matches</li>
+      <li>✅ Changing rooms available</li>
+      <li>✅ Sticks available on request</li>
+      <li>✅ Open 7 days a week</li>
+    </ul>
+    <a href="/book" class="btn btn-green" style="margin-top:20px;width:100%;justify-content:center">Book Hockey Slot →</a>
+  </div>
+</div>
+{% endblock %}

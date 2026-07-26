@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}About Us — MY TURF{% endblock %}
+{% block nav_about %}active{% endblock %}
+
+{% block extra_head %}
+<style>
+.about-hero{background:linear-gradient(135deg,rgba(0,230,118,0.06),var(--card));border:1px solid var(--border);border-radius:16px;padding:52px 40px;margin-bottom:24px;text-align:center}
+.about-hero h2{font-family:'Bebas Neue',sans-serif;font-size:3.2rem;color:#fff;letter-spacing:2px;margin-bottom:14px}
+.about-hero p{color:var(--muted);max-width:560px;margin:0 auto;line-height:1.8;font-size:0.95rem}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.feature-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px}
+.feature-icon{font-size:2rem;margin-bottom:12px}
+.feature-title{color:#fff;font-weight:600;margin-bottom:8px;font-size:0.95rem}
+.feature-desc{color:var(--muted);font-size:0.83rem;line-height:1.7}
+.info-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:600px){.info-row{grid-template-columns:1fr}}
+.info-list li{color:var(--muted);font-size:0.88rem;line-height:2.4;list-style:none}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-tag">Our Story</div>
+  <h1>ABOUT US</h1>
+</div>
+
+<div class="about-hero">
+  <h2>BUILT FOR PLAYERS,<br>BY PLAYERS</h2>
+  <p>MY TURF was created to give sports enthusiasts in Kozhikode a simple, reliable way to book quality turf — no phone calls, no waiting, no drama. Just pick your slot and play.</p>
+</div>
+
+<div class="features-grid">
+  <div class="feature-card">
+    <div class="feature-icon">🏟️</div>
+    <div class="feature-title">Premium Facilities</div>
+    <div class="feature-desc">Well-maintained, flood-lit turf for cricket, football and hockey available every day of the week.</div>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">⚡</div>
+    <div class="feature-title">Instant Booking</div>
+    <div class="feature-desc">Book a slot in under a minute. Real-time availability so you always know exactly what's open.</div>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">📄</div>
+    <div class="feature-title">PDF Receipts</div>
+    <div class="feature-desc">Every booking comes with a downloadable PDF receipt for your records and peace of mind.</div>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">📧</div>
+    <div class="feature-title">Email Confirmation</div>
+    <div class="feature-desc">Instant confirmation emails so you never miss the details of your upcoming booking.</div>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🔒</div>
+    <div class="feature-title">Secure & Private</div>
+    <div class="feature-desc">Your data is encrypted and secure. We never share your personal information with third parties.</div>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">📱</div>
+    <div class="feature-title">Works Everywhere</div>
+    <div class="feature-desc">Fully responsive design — book from your phone, tablet, or desktop with the same smooth experience.</div>
+  </div>
+</div>
+
+<div class="info-row">
+  <div class="card">
+    <div class="card-title">📍 Location & Hours</div>
+    <ul class="info-list">
+      <li>📍 Kozhikode, Kerala</li>
+      <li>🕕 Open: 6:00 AM – 10:00 PM</li>
+      <li>📅 7 days a week, all year</li>
+      <li>📞 Contact via the Contact page</li>
+      <li>💡 Floodlit night sessions available</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">🏅 Sports We Offer</div>
+    <ul class="info-list">
+      <li>🏏 Cricket — Full-size pitch</li>
+      <li>⚽ Football — 5-a-side & 7-a-side</li>
+      <li>🏑 Hockey — Synthetic surface</li>
+      <li>💰 Starting from ₹500/hour</li>
+      <li>🎯 17 bookable slots per day</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

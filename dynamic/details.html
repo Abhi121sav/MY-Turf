@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}My Bookings — MY TURF{% endblock %}
+{% block nav_details %}active{% endblock %}
+
+{% block extra_head %}
+<style>
+.filter-bar{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.filter-btn{padding:7px 18px;border-radius:100px;font-size:0.82rem;font-weight:600;border:1.5px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.filter-btn.active,.filter-btn:hover{border-color:var(--green);color:var(--green);background:rgba(0,230,118,0.08)}
+.empty-state{text-align:center;padding:64px 20px;color:var(--muted)}
+.empty-state .icon{font-size:3.5rem;margin-bottom:16px}
+.empty-state p{margin-bottom:20px;font-size:0.95rem}
+.total-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.total-count{color:var(--muted);font-size:0.85rem}
+.time-pretty{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--green);letter-spacing:1px}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-tag">Records</div>
+  <h1>ALL BOOKINGS</h1>
+  <p>View, download receipts, and manage all turf bookings.</p>
+</div>
+
+<div class="total-bar">
+  <div class="filter-bar" style="margin-bottom:0">
+    <button class="filter-btn active" onclick="filterTable('all',this)">All</button>
+    <button class="filter-btn" onclick="filterTable('Cricket',this)">🏏 Cricket</button>
+    <button class="filter-btn" onclick="filterTable('Football',this)">⚽ Football</button>
+    <button class="filter-btn" onclick="filterTable('Hockey',this)">🏑 Hockey</button>
+  </div>
+  {% if data %}
+  <span class="total-count" id="countLabel">{{ data|length }} booking{{ data|length|pluralize }}</span>
+  {% endif %}
+</div>
+
+<div class="card" style="padding:0;overflow:hidden">
+  {% if data %}
+  <table class="data-table" id="bookingsTable">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Sport</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Duration</th>
+        <th>Contact</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for b in data %}
+      <tr data-sport="{{ b.turf_type }}">
+        <td style="color:var(--muted);font-size:0.8rem">{{ forloop.counter }}</td>
+        <td style="font-weight:600;color:#fff">{{ b.name }}</td>
+        <td><span class="sport-badge sport-{{ b.turf_type|lower }}">{{ b.turf_type }}</span></td>
+        <td>{{ b.booking_date }}</td>
+        <td><span class="time-pretty">{{ b.start_time }}</span></td>
+        <td style="color:var(--muted)">{{ b.duration_hours }}</td>
+        <td style="color:var(--muted);font-size:0.82rem">{{ b.email }}</td>
+        <td>
+          <div style="display:flex;gap:6px">
+            <a href="/booking/{{ b.id }}" class="btn btn-ghost btn-sm" title="View Receipt">📄</a>
+            <a href="/receipt/{{ b.id }}" class="btn btn-ghost btn-sm" title="Download PDF">⬇️</a>
+            <a href="/delete?idn={{ b.id }}" class="btn btn-red btn-sm" title="Delete" onclick="return confirm('Delete this booking?')">🗑️</a>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <div class="icon">🏟️</div>
+    <p>No bookings found yet.</p>
+    <a href="/book" class="btn btn-green">Book Your First Slot →</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function filterTable(sport, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  let visible = 0;
+  document.querySelectorAll('#bookingsTable tbody tr').forEach(row => {
+    const show = sport === 'all' || row.dataset.sport === sport;
+    row.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  const label = document.getElementById('countLabel');
+  if (label) label.textContent = visible + ' booking' + (visible !== 1 ? 's' : '');
+}
+</script>
+{% endblock %}

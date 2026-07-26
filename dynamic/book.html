@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY TURF – Book Now</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html {
+        min-height: 100%;
+        font-family: 'Poppins', sans-serif;
+        background: #0a0a0a;
+        color: white;
+    }
+    canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
+
+    .page-wrap {
+        position: relative; z-index: 1;
+        display: flex; flex-direction: column; align-items: center;
+        padding: 30px 16px 60px;
+    }
+
+    .back-link {
+        align-self: flex-start;
+        color: #00ff7f; text-decoration: none; font-size: 0.9rem;
+        margin-bottom: 20px;
+        transition: opacity 0.2s;
+    }
+    .back-link:hover { opacity: 0.7; }
+
+    .form-container {
+        width: 100%; max-width: 860px;
+        background: rgba(10, 30, 10, 0.85);
+        border: 1px solid rgba(0,255,127,0.2);
+        padding: 36px 40px;
+        border-radius: 16px;
+        box-shadow: 0 0 40px rgba(0,255,127,0.1);
+    }
+
+    h1 {
+        text-align: center;
+        color: #00ff7f;
+        font-size: 2rem;
+        margin-bottom: 8px;
+        text-shadow: 0 0 12px rgba(0,255,127,0.5);
+    }
+    .subtitle { text-align:center; color: rgba(255,255,255,0.5); font-size:0.9rem; margin-bottom: 28px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media(max-width:600px){ .form-grid { grid-template-columns: 1fr; } }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full-width { grid-column: 1 / -1; }
+
+    label { font-size: 0.85rem; color: rgba(255,255,255,0.7); font-weight: 500; }
+
+    input, select {
+        padding: 11px 14px;
+        border-radius: 8px;
+        border: 1px solid rgba(0,255,127,0.2);
+        background: rgba(255,255,255,0.06);
+        color: white;
+        font-size: 0.95rem;
+        transition: border-color 0.2s;
+        outline: none;
+    }
+    input:focus, select:focus { border-color: #00ff7f; }
+    select option { background: #0d1f0d; color: white; }
+
+    /* Slot grid */
+    #slot-section { grid-column: 1 / -1; }
+    #slot-section h3 { font-size: 0.95rem; color: rgba(255,255,255,0.7); margin-bottom: 12px; font-weight: 500; }
+
+    .slot-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        gap: 10px;
+    }
+
+    .slot-btn {
+        padding: 10px 6px;
+        border-radius: 8px;
+        border: 1.5px solid rgba(0,255,127,0.3);
+        background: rgba(0,255,127,0.05);
+        color: white;
+        font-size: 0.82rem;
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.2s;
+        position: relative;
+    }
+    .slot-btn:hover:not(.booked) { border-color: #00ff7f; background: rgba(0,255,127,0.15); transform: scale(1.04); }
+    .slot-btn.selected { border-color: #00ff7f; background: rgba(0,255,127,0.25); box-shadow: 0 0 12px rgba(0,255,127,0.4); font-weight: bold; }
+    .slot-btn.booked {
+        border-color: rgba(255,60,60,0.4);
+        background: rgba(255,60,60,0.08);
+        color: rgba(255,255,255,0.3);
+        cursor: not-allowed;
+        text-decoration: line-through;
+    }
+    .slot-btn.booked::after {
+        content: "FULL";
+        display: block;
+        font-size: 0.65rem;
+        color: #ff4444;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+
+    .slot-placeholder {
+        color: rgba(255,255,255,0.35);
+        font-size: 0.88rem;
+        padding: 16px 0;
+        grid-column: 1 / -1;
+    }
+
+    /* Alert */
+    .alert-box {
+        display: none;
+        grid-column: 1 / -1;
+        background: rgba(255,60,60,0.15);
+        border: 1px solid rgba(255,60,60,0.5);
+        color: #ff8888;
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+    }
+    .alert-box.show { display: block; }
+
+    .success-box {
+        display: none;
+        grid-column: 1 / -1;
+        background: rgba(0,255,127,0.1);
+        border: 1px solid rgba(0,255,127,0.3);
+        color: #00ff7f;
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+    }
+
+    /* Django messages */
+    .dj-messages { grid-column: 1 / -1; }
+    .dj-alert {
+        padding: 12px 16px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 8px;
+    }
+    .dj-alert.error { background: rgba(255,60,60,0.15); border: 1px solid rgba(255,60,60,0.5); color: #ff8888; }
+    .dj-alert.success { background: rgba(0,255,127,0.1); border: 1px solid rgba(0,255,127,0.3); color: #00ff7f; }
+
+    .submit-btn {
+        grid-column: 1 / -1;
+        padding: 14px;
+        background: linear-gradient(90deg, #00ff7f, #32cd32);
+        border: none;
+        color: #0a0a0a;
+        font-size: 1rem;
+        font-weight: bold;
+        border-radius: 30px;
+        cursor: pointer;
+        box-shadow: 0 0 20px rgba(0,255,127,0.4);
+        transition: transform 0.2s, box-shadow 0.2s;
+        margin-top: 8px;
+    }
+    .submit-btn:hover { transform: scale(1.02); box-shadow: 0 0 35px rgba(0,255,127,0.7); }
+    .submit-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+    /* Hidden real input */
+    #start_time { display: none; }
+
+    .legend {
+        grid-column: 1 / -1;
+        display: flex; gap: 20px; align-items: center;
+        font-size: 0.8rem; color: rgba(255,255,255,0.5);
+        margin-top: -6px; margin-bottom: 4px;
+    }
+    .legend span { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; }
+    .dot.available { background: rgba(0,255,127,0.25); border: 1.5px solid rgba(0,255,127,0.4); }
+    .dot.full { background: rgba(255,60,60,0.15); border: 1.5px solid rgba(255,60,60,0.4); }
+    .dot.picked { background: rgba(0,255,127,0.35); border: 1.5px solid #00ff7f; }
+</style>
+</head>
+<body>
+<canvas id="rippleCanvas"></canvas>
+
+<div class="page-wrap">
+    <a href="/home" class="back-link">← Back to Home</a>
+
+    <form class="form-container" action="/book" method="post" id="bookForm">
+        {% csrf_token %}
+        <h1>Book Your Turf</h1>
+        <p class="subtitle">Select a date and sport first, then pick an available time slot</p>
+
+        <div class="form-grid">
+
+            {% if messages %}
+            <div class="dj-messages">
+                {% for message in messages %}
+                <div class="dj-alert {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Personal Info -->
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="name" placeholder="Your full name" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" name="phone" placeholder="e.g. 9876543210" required>
+            </div>
+            <div class="form-group">
+                <label>Duration</label>
+                <select name="duration_hours" required>
+                    <option value="">Select Duration</option>
+                    {% for val, label in duration_choices %}
+                    <option value="{{ val }}">{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Slot Filters -->
+            <div class="form-group">
+                <label>Booking Date</label>
+                <select name="booking_date" id="dateSelect" required>
+                    <option value="">Select Date</option>
+                    {% for date in available_dates %}
+                    <option value="{{ date }}">{{ date }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Sport / Turf Type</label>
+                <select name="turf_type" id="turfSelect" required>
+                    <option value="">Select Sport</option>
+                    {% for val, label in turf_types %}
+                    <option value="{{ val }}">{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Slot Grid -->
+            <div class="form-group full-width" id="slot-section">
+                <h3>⏰ Available Time Slots</h3>
+                <div class="legend">
+                    <span><div class="dot available"></div> Available</span>
+                    <span><div class="dot full"></div> Full</span>
+                    <span><div class="dot picked"></div> Selected</span>
+                </div>
+                <div class="slot-grid" id="slotGrid">
+                    <div class="slot-placeholder">← Select a date and sport to see available slots</div>
+                </div>
+            </div>
+
+            <!-- Hidden field to hold selected time -->
+            <input type="hidden" name="start_time" id="start_time" required>
+
+            <!-- Alert -->
+            <div class="alert-box" id="alertBox">
+                ❌ <span id="alertMsg"></span>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn" disabled>
+                Confirm Booking
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+    const dateSelect = document.getElementById('dateSelect');
+    const turfSelect = document.getElementById('turfSelect');
+    const slotGrid = document.getElementById('slotGrid');
+    const startTimeInput = document.getElementById('start_time');
+    const submitBtn = document.getElementById('submitBtn');
+    const alertBox = document.getElementById('alertBox');
+    const alertMsg = document.getElementById('alertMsg');
+
+    function showAlert(msg) {
+        alertMsg.textContent = msg;
+        alertBox.classList.add('show');
+        setTimeout(() => alertBox.classList.remove('show'), 4000);
+    }
+
+    function loadSlots() {
+        const date = dateSelect.value;
+        const turf = turfSelect.value;
+
+        if (!date || !turf) {
+            slotGrid.innerHTML = '<div class="slot-placeholder">← Select a date and sport to see available slots</div>';
+            startTimeInput.value = '';
+            submitBtn.disabled = true;
+            return;
+        }
+
+        slotGrid.innerHTML = '<div class="slot-placeholder">Loading slots...</div>';
+        startTimeInput.value = '';
+        submitBtn.disabled = true;
+
+        fetch(`/check_slots?date=${date}&turf_type=${encodeURIComponent(turf)}`)
+            .then(r => r.json())
+            .then(data => {
+                slotGrid.innerHTML = '';
+                const slots = data.slots;
+                const availableCount = slots.filter(s => s.available).length;
+
+                if (availableCount === 0) {
+                    slotGrid.innerHTML = '<div class="slot-placeholder" style="color:#ff8888;">⚠️ All slots are fully booked for this date and sport. Please choose another date.</div>';
+                    return;
+                }
+
+                slots.forEach(slot => {
+                    const btn = document.createElement('div');
+                    btn.className = 'slot-btn' + (slot.available ? '' : ' booked');
+                    btn.textContent = slot.label;
+                    btn.dataset.value = slot.value;
+
+                    if (slot.available) {
+                        btn.addEventListener('click', () => {
+                            document.querySelectorAll('.slot-btn.selected').forEach(b => b.classList.remove('selected'));
+                            btn.classList.add('selected');
+                            startTimeInput.value = slot.value;
+                            submitBtn.disabled = false;
+                        });
+                    } else {
+                        btn.addEventListener('click', () => {
+                            showAlert(`The ${slot.label} slot for ${turf} on ${date} is already booked. Please choose another slot.`);
+                        });
+                    }
+                    slotGrid.appendChild(btn);
+                });
+            })
+            .catch(() => {
+                slotGrid.innerHTML = '<div class="slot-placeholder" style="color:#ff8888;">Failed to load slots. Please refresh.</div>';
+            });
+    }
+
+    dateSelect.addEventListener('change', loadSlots);
+    turfSelect.addEventListener('change', loadSlots);
+
+    // Validate slot is selected before submit
+    document.getElementById('bookForm').addEventListener('submit', function(e) {
+        if (!startTimeInput.value) {
+            e.preventDefault();
+            showAlert('Please select a time slot before confirming your booking.');
+        }
+    });
+
+    // Ripple canvas
+    const canvas = document.getElementById("rippleCanvas");
+    const ctx = canvas.getContext("2d");
+    let ripples = [];
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ripples.forEach((r, i) => {
+            r.radius += 1.5; r.alpha -= 0.008;
+            if (r.alpha <= 0) { ripples.splice(i, 1); return; }
+            ctx.beginPath();
+            ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(0, 255, 127, ${r.alpha})`;
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+        });
+        requestAnimationFrame(animate);
+    }
+    window.addEventListener("mousemove", e => { if (ripples.length < 15) ripples.push({ x: e.clientX, y: e.clientY, radius: 0, alpha: 0.6 }); });
+    animate();
+</script>
+</body>
+</html>

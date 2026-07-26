@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY TURF — Book Your Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#00e676;--dark-green:#00a152;--black:#080c08;
+  --card:#0f1a0f;--border:rgba(0,230,118,0.15);--text:#e8f5e8;--muted:#6b8c6b;
+}
+html,body{height:100%;overflow-x:hidden;background:var(--black);color:var(--text);font-family:'DM Sans',sans-serif}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 60px;display:flex;justify-content:space-between;align-items:center;background:rgba(8,12,8,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--green);letter-spacing:3px}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--green)}
+.btn-nav{background:var(--green);color:var(--black);padding:10px 24px;border-radius:100px;font-weight:600;font-size:0.88rem;text-decoration:none;transition:all .2s}
+.btn-nav:hover{background:#fff;color:var(--black)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 60px 60px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 60% 40%,rgba(0,230,118,0.06) 0%,transparent 70%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,230,118,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,230,118,0.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at center,black 30%,transparent 80%)}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(0,230,118,0.08);border:1px solid var(--border);padding:6px 16px;border-radius:100px;font-size:0.78rem;color:var(--green);letter-spacing:1px;text-transform:uppercase;margin-bottom:28px}
+.hero-tag span{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.4)}}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,10vw,9rem);line-height:.95;color:#fff;letter-spacing:2px;margin-bottom:28px}
+h1 span{color:var(--green)}
+.hero-sub{max-width:520px;color:var(--muted);font-size:1.1rem;line-height:1.7;margin-bottom:48px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{background:var(--green);color:var(--black);padding:16px 36px;border-radius:100px;font-weight:700;font-size:1rem;text-decoration:none;transition:all .25s;display:inline-block}
+.btn-primary:hover{background:#fff;transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,230,118,0.3)}
+.btn-outline{border:1.5px solid var(--border);color:var(--text);padding:16px 36px;border-radius:100px;font-weight:500;font-size:1rem;text-decoration:none;transition:all .25s;display:inline-block}
+.btn-outline:hover{border-color:var(--green);color:var(--green)}
+
+/* STATS BAR */
+.stats-bar{display:flex;gap:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:60px 0 0}
+.stat-item{flex:1;padding:28px 0;text-align:center;border-right:1px solid var(--border)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--green);letter-spacing:2px}
+.stat-lbl{font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+
+/* SPORTS SECTION */
+.section{padding:100px 60px}
+.section-tag{font-size:0.75rem;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);line-height:1;color:#fff;margin-bottom:48px}
+.sports-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sport-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;text-decoration:none;transition:all .3s;position:relative}
+.sport-card:hover{border-color:var(--green);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,230,118,0.1)}
+.sport-img{height:200px;object-fit:cover;width:100%;filter:brightness(.7) saturate(.8);transition:all .3s}
+.sport-card:hover .sport-img{filter:brightness(.85) saturate(1)}
+.sport-info{padding:20px 24px}
+.sport-name{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:#fff;letter-spacing:1px}
+.sport-desc{color:var(--muted);font-size:0.85rem;margin-top:6px}
+.sport-arrow{position:absolute;top:20px;right:20px;width:36px;height:36px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--black);font-size:1rem;opacity:0;transition:opacity .3s}
+.sport-card:hover .sport-arrow{opacity:1}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.price-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:36px 28px}
+.price-card.featured{border-color:var(--green);background:linear-gradient(135deg,rgba(0,230,118,0.08),var(--card))}
+.price-badge{display:inline-block;background:var(--green);color:var(--black);font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:100px;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px}
+.price-name{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:#fff;letter-spacing:1px;margin-bottom:8px}
+.price-amount{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:var(--green);line-height:1}
+.price-per{color:var(--muted);font-size:0.85rem;margin-bottom:24px}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+.price-features li{color:var(--muted);font-size:0.9rem;display:flex;align-items:center;gap:10px}
+.price-features li::before{content:"✓";color:var(--green);font-weight:700;flex-shrink:0}
+.btn-price{display:block;text-align:center;padding:13px;border-radius:100px;font-weight:600;font-size:0.9rem;text-decoration:none;transition:all .2s}
+.btn-price-outline{border:1.5px solid var(--border);color:var(--text)}
+.btn-price-outline:hover{border-color:var(--green);color:var(--green)}
+.btn-price-filled{background:var(--green);color:var(--black)}
+.btn-price-filled:hover{background:#fff}
+
+/* HOW IT WORKS */
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.steps-grid::before{content:'';position:absolute;top:40px;left:12.5%;right:12.5%;height:1px;background:var(--border);z-index:0}
+.step{text-align:center;padding:0 20px;position:relative;z-index:1}
+.step-num{width:80px;height:80px;background:var(--card);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--green);margin:0 auto 20px}
+.step-title{color:#fff;font-weight:600;margin-bottom:8px}
+.step-desc{color:var(--muted);font-size:0.85rem;line-height:1.6}
+
+/* CTA */
+.cta-section{padding:100px 60px;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(0,230,118,0.07),transparent)}
+.cta-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7vw,7rem);color:#fff;line-height:.95;margin-bottom:24px}
+.cta-title span{color:var(--green)}
+.cta-sub{color:var(--muted);font-size:1.1rem;max-width:500px;margin:0 auto 40px}
+
+/* FOOTER */
+footer{padding:40px 60px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--green);letter-spacing:3px}
+.footer-copy{color:var(--muted);font-size:0.82rem}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:16px 24px} .hero{padding:100px 24px 60px}
+  .section{padding:60px 24px} footer{padding:32px 24px;flex-direction:column;gap:12px;text-align:center}
+  .sports-grid,.pricing-grid{grid-template-columns:1fr} .steps-grid{grid-template-columns:1fr 1fr;gap:40px}
+  .steps-grid::before{display:none} .stats-bar{flex-wrap:wrap}
+  .stat-item{flex:1 1 50%;border-bottom:1px solid var(--border)}
+  .nav-links .hide-mob{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">MY TURF</div>
+  <div class="nav-links">
+    <a href="#sports" class="hide-mob">Sports</a>
+    <a href="#how" class="hide-mob">How It Works</a>
+    <a href="#pricing" class="hide-mob">Pricing</a>
+    <a href="/log">Login</a>
+    <a href="/reg" class="btn-nav">Book Now</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-tag"><span></span> Now Open — Slots Available Today</div>
+  <h1>PLAY<br>YOUR <span>BEST</span><br>GAME.</h1>
+  <p class="hero-sub">Premium turf booking for cricket, football & hockey. Real-time slot availability. Instant confirmation. Zero hassle.</p>
+  <div class="hero-btns">
+    <a href="/reg" class="btn-primary">Book a Slot</a>
+    <a href="#how" class="btn-outline">How It Works</a>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">3</div><div class="stat-lbl">Sports Available</div></div>
+    <div class="stat-item"><div class="stat-num">17</div><div class="stat-lbl">Daily Slots</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-lbl">Online Booking</div></div>
+    <div class="stat-item"><div class="stat-num">5★</div><div class="stat-lbl">Player Rating</div></div>
+  </div>
+</section>
+
+<section class="section" id="sports">
+  <div class="section-tag">What We Offer</div>
+  <div class="section-title">CHOOSE<br>YOUR SPORT</div>
+  <div class="sports-grid">
+    <a href="/reg" class="sport-card">
+      <img class="sport-img" src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=600&q=80" alt="Cricket">
+      <div class="sport-arrow">→</div>
+      <div class="sport-info">
+        <div class="sport-name">Cricket</div>
+        <div class="sport-desc">Full-size pitches · Day & floodlit sessions · Equipment available</div>
+      </div>
+    </a>
+    <a href="/reg" class="sport-card">
+      <img class="sport-img" src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600&q=80" alt="Football">
+      <div class="sport-arrow">→</div>
+      <div class="sport-info">
+        <div class="sport-name">Football</div>
+        <div class="sport-desc">5-a-side & 7-a-side · Artificial grass · Changing rooms</div>
+      </div>
+    </a>
+    <a href="/reg" class="sport-card">
+      <img class="sport-img" src="https://img.olympics.com/images/image/private/t_s_pog_staticContent_hero_md/f_auto/primary/g57usg6iaxez1cevqmjs" alt="Hockey">
+      <div class="sport-arrow">→</div>
+      <div class="sport-info">
+        <div class="sport-name">Hockey</div>
+        <div class="sport-desc">Synthetic surface · Full-size goals · Training sessions</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="section" id="how" style="padding-top:0">
+  <div class="section-tag">The Process</div>
+  <div class="section-title">BOOK IN<br>4 STEPS</div>
+  <div class="steps-grid">
+    <div class="step"><div class="step-num">01</div><div class="step-title">Create Account</div><div class="step-desc">Quick sign-up with your email and phone number</div></div>
+    <div class="step"><div class="step-num">02</div><div class="step-title">Pick Sport & Date</div><div class="step-desc">Choose cricket, football or hockey and your preferred date</div></div>
+    <div class="step"><div class="step-num">03</div><div class="step-title">Select a Slot</div><div class="step-desc">See live availability and pick an open time slot</div></div>
+    <div class="step"><div class="step-num">04</div><div class="step-title">Get Confirmed</div><div class="step-desc">Instant email confirmation + downloadable PDF receipt</div></div>
+  </div>
+</section>
+
+<section class="section" id="pricing" style="padding-top:0">
+  <div class="section-tag">Transparent Pricing</div>
+  <div class="section-title">SIMPLE<br>PRICING</div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-name">Hourly</div>
+      <div class="price-amount">₹500</div>
+      <div class="price-per">per hour</div>
+      <ul class="price-features">
+        <li>1-hour slot booking</li>
+        <li>Email confirmation</li>
+        <li>PDF receipt</li>
+        <li>All sports included</li>
+      </ul>
+      <a href="/reg" class="btn-price btn-price-outline">Book Now</a>
+    </div>
+    <div class="price-card featured">
+      <div class="price-badge">Most Popular</div>
+      <div class="price-name">Half Day</div>
+      <div class="price-amount">₹1800</div>
+      <div class="price-per">4 hours · save ₹200</div>
+      <ul class="price-features">
+        <li>4-hour continuous slot</li>
+        <li>Priority slot selection</li>
+        <li>Email confirmation</li>
+        <li>PDF receipt</li>
+        <li>All sports included</li>
+      </ul>
+      <a href="/reg" class="btn-price btn-price-filled">Book Now</a>
+    </div>
+    <div class="price-card">
+      <div class="price-name">Full Day</div>
+      <div class="price-amount">₹3000</div>
+      <div class="price-per">8 hours · save ₹1000</div>
+      <ul class="price-features">
+        <li>Full day exclusive access</li>
+        <li>Event & tournament ready</li>
+        <li>Email confirmation</li>
+        <li>PDF receipt</li>
+        <li>All sports included</li>
+      </ul>
+      <a href="/reg" class="btn-price btn-price-outline">Book Now</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-title">READY TO<br><span>PLAY?</span></div>
+  <p class="cta-sub">Join hundreds of players who book their turf with MY TURF every week.</p>
+  <a href="/reg" class="btn-primary" style="font-size:1.1rem;padding:18px 48px">Create Free Account</a>
+</section>
+
+<footer>
+  <div class="footer-logo">MY TURF</div>
+  <div class="footer-copy">© 2025 MY TURF · All rights reserved · Kozhikode, Kerala</div>
+</footer>
+
+</body>
+</html>
